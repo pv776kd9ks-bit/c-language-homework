@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/解决方案项/">
+    <File Path="7.cpp" />
+    <File Path="8.cpp" />
+  </Folder>
+  <Project Path="../../../../../source/repos/二维数组和字符串(课内)/二维数组和字符串(课内)/二维数组和字符串(课内).vcxproj" Id="9f6e6aab-9c2b-4245-bc38-7ad942b5c43f" />
+</Solution>
