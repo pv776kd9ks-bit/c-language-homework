@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C/C++学习大地图｜浙科大中法大数据大一</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft Yahei",sans-serif;}
+        body{background:#f4f7fa;padding:20px;color:#222;line-height:1.65;}
+        .container{max-width:1100px;margin:0 auto;background:#fff;padding:24px;border-radius:10px;box-shadow:0 2px 12px #00000018;}
+        h1{text-align:center;color:#1f4680;margin-bottom:8px;font-size:24px;}
+        .subtitle{text-align:center;color:#555;margin-bottom:24px;}
+        .stage{margin:20px 0;border:1px solid #d8e2ef;border-radius:8px;overflow:hidden;}
+        .stage-header{background:#2b5496;color:white;padding:12px 16px;font-size:18px;cursor:pointer;}
+        .stage-body{padding:16px;display:block;}
+        .unit{border:1px solid #e2e8f0;border-radius:6px;padding:14px;margin-bottom:12px;}
+        .unit h4{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
+        .badge{font-size:12px;padding:2px 6px;border-radius:4px;color:#fff;}
+        .badge‑exam{background:#e67722;}/*考试重点橙色*/
+        .badge‑core{background:#228be6;}/*核心能力蓝色*/
+        .badge‑skip{background:#868e96;}/*可跳过灰色*/
+        .desc{color:#333;margin:6px 0 10px 0;}
+        .prompt-box{background:#f1f3f5;padding:10px;border-left:4px solid #495057;border-radius:0 4px 4px 4px;font-size:14px;white-space:pre-wrap;}
+        .prompt-title{font-weight:bold;margin-bottom:4px;color:#222;}
+        .note{background:#fff8e1;padding:12px;border-radius:6px;margin:16px 0;border:1px solid #ffdd90;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>C/C++学习大地图｜浙科大中法合作大数据 大一</h1>
+    <div class="subtitle">总原则：优先保障校内C语言期末考试；再开展C++ Primer第五版拓展学习｜每个单元学习时长约 2小时</div>
+
+    <div class="note">
+        <b>使用说明：</b>每开始一个2小时学习单元，复制本单元下方【AI提示词】，粘贴给AI；
+        <br>提示词要求AI备课：通俗易懂图表示例、实用记忆方法、快捷技巧、实操运用场景、代码实际业务作用。
+        <br>⚠️重要提醒：C++Primer不能替代本校C语言课本备考，期末考题是C语言。
+    </div>
+
+
+    <!-- =========阶段一：校内C语言（高教第四版，12个单元）========= -->
+    <div class="stage">
+        <div class="stage-header">阶段一｜校内C语言程序设计（第四版）共12单元｜目标：搞定期末考</div>
+        <div class="stage-body">
+
+            <div class="unit">
+                <h4><span class="badge">单元1｜2h</span>C语言入门环境搭建，main函数、变量常量基础类型</h4>
+                <div class="desc">内容：编译器环境，main结构，基础数据类型，简单输入输出</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">现在我们进行2小时学习任务：C语言入门环境搭建，main函数，变量常量基础类型。请你扮演备课老师。
+要求：
+1、给出通俗易懂讲解，尽可能使用文本图表示例；
+2、提供实用记忆技巧、小窍门；
+3、讲解每一种基础类型的实际业务场景，为什么要有这个类型；
+4、穿插实操小练习，每讲完一块就给小代码任务；
+5、不要一次性全部输出完，循序渐进引导我学习，讲完一节等待我的反馈再往下走。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元2｜2h｜⚠️考试高频</span>运算符、表达式、优先级、强制类型转换</h4>
+                <div class="desc">内容：算术、逻辑运算符，优先级陷阱，强制转换常见坑，计算题练习</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">现在开启2小时学习任务：C语言运算符、表达式、优先级、强制类型转换。请扮演备课老师。
+要求：
+1、制作文本形式优先级图表；总结常见易错优先级坑点；
+2、提供记忆技巧，方便区分运算符优先级；
+3、讲清楚强制类型转换真实场景，什么时候需要转换，转换会带来什么隐患；
+4、穿插小代码实操练习；
+5、循序渐进教学，不要一次性全部输出完毕，讲完一部分等待我的回复继续往下。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元3｜2h｜⚠️考试高频</span>分支结构 if‑else switch，case穿透</h4>
+                <div class="desc">内容：if‑else嵌套，switch语法，重点理解case穿透陷阱</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言if‑else分支、switch语句，case穿透。请扮演备课老师。
+要求：
+1、通俗讲解case穿透现象，文本示例图表展示穿透效果；
+2、记忆技巧：什么时候写break什么时候不写break；
+3、现实业务场景举例，哪些业务适合if，哪些适合switch；
+4、给实操代码练习；
+5、分步教学，讲完一块等待我反馈再继续。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元4｜2h｜🔥期末重中之重</span>循环 while do‑for for；break continue；循环嵌套</h4>
+                <div class="desc">内容：三种循环对比，break continue作用，多层循环嵌套，常见死循环问题</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言while do‑while for循环、break continue、循环嵌套。扮演备课老师。
+要求：
+1、文本对比图表展示三种循环执行流程；画出执行逻辑；
+2、记忆区分break与continue；总结常见死循环产生原因；
+3、业务场景举例：哪些场景适合for循环，哪些适合while；
+4、实操练习；
+5、分步教学，不要一次性输出全部内容。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元5｜2h</span>一维数组，初始化，遍历，简单查找</h4>
+                <div class="desc">内容：一维数组初始化，下标越界风险，遍历，简单查找算法</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言一维数组、初始化、遍历、简单查找。扮演备课老师。
+要求：
+1、文本图表演示数组内存布局；重点讲下标越界危害；
+2、记忆技巧，数组下标从0开始为什么这么设计；
+3、业务场景举例，数组用来解决什么现实问题；
+4、实操代码练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元6｜2h｜⚠️高频易错大题</span>二维数组，C风格字符串char数组，strcmp strcpy库函数</h4>
+                <div class="desc">内容：二维数组；char数组字符串；字符串库函数使用陷阱；缓冲区问题</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言二维数组，char数组C风格字符串，strcmp strcpy库函数。扮演备课老师。
+要求：
+1、文本图表展示字符串内存；
+2、记忆技巧，strcpy安全隐患，为什么尽量避免直接使用；
+3、业务场景举例：老式程序如何处理字符串；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元7｜2h</span>函数基础：定义、声明调用，形参实参 return</h4>
+                <div class="desc">内容：函数三要素，形参实参区别，函数声明必要性，返回值</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言函数基础，定义、声明调用，形参实参return。扮演备课老师。
+要求：
+1、文本图表区分形参实参；
+2、记忆技巧：什么时候必须写函数声明；
+3、业务场景：为什么程序要拆分成多个函数；模块化思想；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元8｜2h｜🔥本课程最难章节</span>指针基础：指针变量，指针与一维数组关系</h4>
+                <div class="desc">内容：指针是什么，内存地址，指针变量，指针与数组等价关系；期末大题常客</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言指针基础、指针变量、指针和一维数组关系。扮演备课老师。
+要求：
+1、使用文本图表画内存示意图，通俗解释地址和指针；
+2、记忆技巧：* 和 & 的含义区分；
+3、业务场景：为什么C语言需要指针；现实用途以及风险；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元9｜2h｜⚠️易错难点</span>指针进阶：指针与字符串；指针作为函数参数</h4>
+                <div class="desc">内容：指针操作字符串；函数传指针；传值与传指针对比</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言指针进阶，指针操作字符串，指针做函数参数。扮演备课老师。
+要求：
+1、文本对比图表：传值 vs 传指针；
+2、记忆技巧，分清什么时候传值什么时候传指针；
+3、业务场景举例，修改外部变量为什么要用指针；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元10｜2h｜⚠️期末大题高频</span>结构体struct，结构体数组，结构体指针</h4>
+                <div class="desc">内容：结构体定义使用，结构体数组，结构体指针，->运算符</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言struct结构体、结构体数组、结构体指针、->运算符。扮演备课老师。
+要求：
+1、文本图表展示结构体内存布局；区分 . 和 ->；
+2、记忆技巧，什么时候用点运算符什么时候用箭头；
+3、业务场景举例：结构体保存学生信息这类场景；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元11｜2h</span>文件操作 fopen fread fwrite</h4>
+                <div class="desc">内容：C语言文件读写，打开关闭，常见打开模式；一般占分不高，但会考填空选择</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言文件操作 fopen fread fwrite。扮演备课老师。
+要求：
+1、整理打开模式r w a记忆方法；
+2、业务场景，程序读写文本文件用途；
+3、注意文件忘记关闭带来资源泄漏问题；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑exam">单元12｜2h｜📝备考复盘</span>整套往年真题训练，错题整理</h4>
+                <div class="desc">内容：做一套本校往年试卷，整理错题本，梳理高频考点</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C语言期末真题复盘训练。扮演备课老师。
+要求：
+1、告诉我怎么做错题分类，建立错题本方法论；
+2、帮我梳理整套试卷高频考点清单；
+3、针对典型错题，分析错误根源；给出修正代码；
+4、分步引导，不要一次性输出全部。</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========阶段二 C++ Primer第五版王刚杨巨峰译本｜14单元========= -->
+    <div class="stage">
+        <div class="stage-header">阶段二｜C++ Primer（第五版）王刚、杨巨峰译｜拓展深度，竞赛、实习、ROS基础｜共14单元</div>
+        <div class="stage-body">
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元1｜2h</span>第1章 开始：C++程序结构，编译运行 cin cout</h4>
+                <div class="desc">内容：C++入门程序，编译流程；cin/cout对比C语言scanf/printf</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第一章开始章节。扮演备课老师。
+要求：
+1、通俗讲解C++程序基本结构；文本对比图表：cin/cout vs scanf/printf；
+2、记忆技巧；
+3、业务场景：现代C++为什么优先使用cin cout；优缺点；
+4、实操练习；分步教学，讲完一部分等待反馈继续。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元2｜2h</span>第2章 变量和基本类型 const常量</h4>
+                <div class="desc">内容：C++基础类型，字面值，const；对比C语言常量写法差异</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第二章变量基本类型、const。扮演备课老师。
+要求：
+1、文本图表对比C语言宏#define 和C++ const区别；
+2、记忆技巧；
+3、业务场景：const在工程代码（ROS项目）中的实际用途；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元3｜2h｜🔥分水岭章节</span>第3章 string、vector、数组</h4>
+                <div class="desc">内容：std::string、std::vector现代容器；竞赛高频；替代老式char数组</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第三章 string vector数组。扮演备课老师。
+要求：
+1、文本图表对比std::string 和C语言char字符串优缺点；vector动态数组原理通俗讲解；
+2、记忆技巧；
+3、业务场景：竞赛、ROS开发大量使用vector string场景；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元4｜2h</span>第4章 表达式，运算符，类型转换</h4>
+                <div class="desc">内容：C++表达式体系，隐式显式类型转换；对比C语言行为变化</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第四章表达式运算符类型转换。扮演备课老师。
+要求：
+1、文本图表对比C与C++类型转换行为差异；
+2、记忆技巧；哪些隐式转换是危险；
+3、工程场景隐患；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元5｜2h</span>第5章 语句：if for while控制流</h4>
+                <div class="desc">内容：C++控制语句；新式for范围循环for‑each</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第五章语句控制流。扮演备课老师。
+要求：
+1、图表展示普通for和范围for循环对比；
+2、记忆技巧；什么时候优先用范围for；
+3、业务场景；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元6｜2h｜🔥C++核心特性</span>第6章函数基础，引用 &</h4>
+                <div class="desc">内容：函数基础；引用符号&；C语言没有引用；ROS高频使用引用</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第六章函数基础，引用&。扮演备课老师。
+要求：
+1、文本对比图表：指针 vs C++引用；分清二者差异；
+2、记忆技巧引用特性；引用不能空；
+3、业务场景ROS开发大量传引用场景；
+4、实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元7｜2h</span>第6章后半部分：函数重载</h4>
+                <div class="desc">内容：函数重载概念；C语言不支持重载；重载规则</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版后半部分函数重载。扮演备课老师。
+要求：
+1、图表举例展示重载；区分什么构成重载；返回值不能作为重载依据；
+2、记忆技巧；
+3、工程场景什么时候使用重载；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元8｜2h｜🔥难度上升分水岭</span>第7章类基础 class public private</h4>
+                <div class="desc">内容：面向对象入门；类基础；暂时不深入继承多态</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第七章类基础class public private。扮演备课老师。
+要求：
+1、文本图表简单示意类结构；public private访问控制通俗解释；
+2、记忆技巧封装思想；
+3、业务场景ROS里面大量自定义类；
+4、实操练习简单类；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元9｜2h｜📝综合复盘练习</span>复盘3‑7章；写简单学生信息管理程序，vector string class</h4>
+                <div class="desc">内容：综合小项目，把前面学到容器、类做一个小实践</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：复盘C++ Primer3‑7章节，完成简单学生信息管理小项目，使用vector string class。扮演备课老师。
+要求：
+1、先回顾核心知识点；
+2、拆解项目需求，分步编写代码；每一小步讲解作用；
+3、分析每段代码业务价值；
+4、引导我自己动手写，不要一次性给出完整成品；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元10｜2h</span>第8章IO库 C++文件读写</h4>
+                <div class="desc">内容：C++的文件流；对比C语言fopen系列函数</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第八章IO库。扮演备课老师。
+要求：
+1、图表对比C文件读写和C++文件流；
+2、记忆技巧文件流状态判断；
+3、业务场景读写配置文件；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元11｜2h｜竞赛高频</span>第9章顺序容器 vector deque list</h4>
+                <div class="desc">内容：各个顺序容器特性；什么时候选择哪一种容器</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第九章顺序容器vector deque list。扮演备课老师。
+要求：
+1、文本对比各个顺序容器优缺点；适合场景；
+2、记忆技巧如何选型容器；
+3、竞赛业务场景；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元12｜2h｜竞赛高频</span>第10章泛型算法 std::sort等</h4>
+                <div class="desc">内容：STL算法库；不要自己手写排序，调用标准库算法</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第十章泛型算法std::sort。扮演备课老师。
+要求：
+1、通俗解释泛型算法思想；为什么优先使用标准库；
+2、记忆技巧sort用法；自定义比较函数；
+3、竞赛场景；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge badge‑core">单元13｜2h｜竞赛高频</span>第11章关联容器 map set</h4>
+                <div class="desc">内容：map字典、set集合；蓝桥CCPC竞赛高频容器</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++ Primer第五版第十一章关联容器map set。扮演备课老师。
+要求：
+1、文本图表对比map set用途；
+2、记忆技巧；增删查基本操作；
+3、竞赛场景举例；实操练习；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元14｜2h｜📝综合复盘项目</span>文本单词频次统计小项目</h4>
+                <div class="desc">内容：读取文本，统计单词出现频次；综合string map使用</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：C++综合练习，读取文本统计单词频次，使用string map。扮演备课老师。
+要求：
+1、拆解项目需求；分步实现；
+2、每段代码解释业务作用；
+3、引导我自己编写，不要直接一次性给出完整成品；分步教学。</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========阶段三：竞赛实习拓展｜4单元========= -->
+    <div class="stage">
+        <div class="stage-header">阶段三｜竞赛&实习向拓展｜洛谷OJ刷题｜共4单元</div>
+        <div class="stage-body">
+            <div class="unit">
+                <h4><span class="badge">单元1｜2h</span>OJ平台入门洛谷，A+B基础，熟悉在线判题系统</h4>
+                <div class="desc">内容：熟悉OJ提交，看懂错误提示，基础语法刷题</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：洛谷OJ入门练习。扮演备课老师。
+要求：
+1、讲解OJ各个返回状态AC WA RE TLE含义；文本表格；
+2、记忆技巧，常见错误原因；
+3、竞赛场景；带我做几道入门题；分步引导。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元2｜2h</span>模拟题训练，字符串处理刷题</h4>
+                <div class="desc">内容：字符串类模拟题目练习，竞赛高频题型</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：OJ字符串模拟刷题训练。扮演备课老师。
+要求：
+1、总结字符串常见处理套路；
+2、记忆技巧；常见坑；
+3、分析每道题思路，不要直接甩答案；分步引导。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元3｜2h</span>简单贪心算法练习</h4>
+                <div class="desc">内容：贪心思想入门，简单贪心题型</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：OJ简单贪心算法练习。扮演备课老师。
+要求：
+1、通俗讲贪心思想；文本举例；什么时候适合贪心；什么时候贪心会错；
+2、记忆技巧；
+3、做题引导，先想思路再写代码；分步教学。</div>
+            </div>
+
+            <div class="unit">
+                <h4><span class="badge">单元4｜2h</span>暴力枚举练习；vector map set综合实战刷题</h4>
+                <div class="desc">内容：枚举思想，综合运用STL容器刷题</div>
+                <div class="prompt-title">👉复制下面整段作为AI提示词：</div>
+                <div class="prompt-box">2小时学习任务：OJ暴力枚举+STL容器综合刷题。扮演备课老师。
+要求：
+1、通俗讲解暴力枚举；什么时候可以暴力，什么时候会超时；
+2、结合vector map set实战；
+3、引导思考，不要直接给出完整答案；分步教学。</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="note">
+        <b>长期学习约定（你和AI）：</b>
+        <ol>
+            <li>每次开启单元学习，复制对应提示词；AI需要逐步教学，不要一次性输出全部内容；讲完一部分等待你的反馈。</li>
+            <li>AI备课要求：文本图表示例、记忆方法、快捷技巧、实操场景、代码业务价值。</li>
+            <li>阶段一未完成前，不要把主要精力投入阶段二；优先保障本校C语言期末考试。</li>
+            <li>C++Primer第五版12章之后动态内存、拷贝控制、继承多态，大一上可以暂缓学习，放到大一下。</li>
+        </ol>
+    </div>
+</div>
+</body>
+</html>

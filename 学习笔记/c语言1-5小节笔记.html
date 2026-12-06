@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言核心考点笔记（分支+循环+一维数组）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        .desc {
+            background: #f0f7ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #2d5a87;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 5px solid #2980b9;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        pre {
+            background: #f6f8fa;
+            padding: 15px 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0 15px 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        code {
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+        }
+        .output {
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 10px 0 15px 0;
+        }
+        .output-title {
+            font-weight: bold;
+            color: #1e8449;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .logic {
+            background: #f0f4f8;
+            border-left: 4px solid #5dade2;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 10px 0 15px 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 10px 0 15px 0;
+            color: #856404;
+        }
+        .warning-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 15px 0;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background: #f1f3f5;
+            font-weight: 600;
+        }
+        .section-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>C语言核心考点笔记</h1>
+        <div class="desc">
+            <strong>适用场景：</strong>期末备考 / 章节复习 / 错题复盘<br>
+            <strong>覆盖内容：</strong>分支结构 + 循环结构 + 一维数组<br>
+            <strong>特色说明：</strong>针对高频易错点专项标注，所有代码均可直接运行
+        </div>
+
+        <!-- 第一章 -->
+        <h2>第一章 分支结构</h2>
+
+        <div class="section-card">
+            <h3>考点1：if-else 基础与 else if 多分支</h3>
+            <p><strong>核心语法：</strong></p>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li><code>if</code>：条件为真执行对应分支，为假则跳过</li>
+                <li><code>else if</code>：多条件阶梯判断，从上到下依次匹配，命中第一个分支后直接跳出</li>
+                <li><code>else</code>：所有条件都不满足时的兜底分支</li>
+            </ul>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int score = 85;
+    if (score >= 90)
+    {
+        printf("等级：A\n");
+    }
+    else if (score >= 80)
+    {
+        printf("等级：B\n");
+    }
+    else if (score >= 60)
+    {
+        printf("等级：C\n");
+    }
+    else
+    {
+        printf("等级：D\n");
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                等级：B
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+输入 score = 85
+    ↓
+score >= 90 ? → 否
+    ↓
+score >= 80 ? → 是 → 输出「等级：B」 → 结束整个分支结构
+    ↓
+（后续 else if、else 全部跳过，不再执行）
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                1. <strong>判断相等必须用 <code>==</code></strong>：禁止写成 <code>if(score = 90)</code>，这是赋值语句，条件永远为真<br>
+                2. <strong><code>if()</code> 后禁止多余分号</strong>：<code>if(score>=90);</code> 会让if的循环体变成空语句<br>
+                3. <strong>else if 顺序不能乱</strong>：必须按区间单调排列，顺序错误会导致逻辑失效
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点2：if 嵌套与 else 就近匹配原则</h3>
+            <p><strong>核心语法：</strong>if 内部可以再写 if/else；<strong>else 永远和最近的、未配对的 if 匹配</strong>，和代码缩进无关。</p>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int a = 10, b = 20;
+    if (a > 5)
+        if (b > 30)
+            printf("条件1成立\n");
+        else
+            printf("条件2成立\n");
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                条件2成立
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+a=10, b=20
+    ↓
+外层if：a>5 → 是，进入内层
+    ↓
+内层if：b>30 → 否
+    ↓
+匹配最近的else → 输出「条件2成立」
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                else 只看「最近的未配对if」，不看缩进。多层嵌套建议一律加大括号，避免视觉误导。
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点3：switch 语句与 case 穿透</h3>
+            <p><strong>核心语法：</strong></p>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li>适用于<strong>固定整型值多选一</strong>场景（月份、选项、等级编号）</li>
+                <li><code>case</code> 只是入口标记，没有 <code>break</code> 会继续向下执行后续所有 case 的代码</li>
+                <li><code>default</code>：所有case都不匹配时的兜底分支</li>
+            </ul>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int month = 2;
+    switch (month)
+    {
+        case 1: case 3: case 5: case 7:
+        case 8: case 10: case 12:
+            printf("31天\n");
+            break;
+        case 4: case 6: case 9: case 11:
+            printf("30天\n");
+            break;
+        case 2:
+            printf("28天\n");
+            break;
+        default:
+            printf("输入错误\n");
+            break;
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                28天
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+month = 2
+    ↓
+匹配case 2 → 进入分支
+    ↓
+执行printf("28天\n")
+    ↓
+遇到break → 跳出整个switch
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                1. case 后必须是<strong>整型常量</strong>，不能是变量、小数、字符串<br>
+                2. case 和数字之间必须有空格：<code>case 1:</code> 正确，<code>case1:</code> 错误<br>
+                3. 漏写 break 会导致意外穿透；多个case共用代码时可以故意不加break
+            </div>
+        </div>
+
+        <!-- 第二章 -->
+        <h2>第二章 循环结构</h2>
+
+        <div class="section-card">
+            <h3>考点1：while 循环与哨兵值模式</h3>
+            <p><strong>核心语法：</strong>先判断条件，条件为真执行循环体；初始条件不成立时，循环体一次都不执行。<br>
+            <strong>哨兵值模式：</strong>用特殊值（如-1）作为循环结束信号，适用于循环次数未知的输入场景。</p>
+
+            <p><strong>完整代码示例（成绩录入）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int score;
+    int sum = 0;
+    int count = 0;
+    double ave;
+
+    printf("请输入成绩（输入-1结束）：");
+    scanf("%d", &score);
+
+    while (score != -1)
+    {
+        if (score >= 0 && score <= 100)
+        {
+            count++;
+            sum += score;
+        }
+        printf("请输入成绩（输入-1结束）：");
+        scanf("%d", &score);
+    }
+
+    if (count == 0)
+    {
+        printf("暂无成绩数据\n");
+    }
+    else
+    {
+        ave = sum * 1.0 / count;
+        printf("总人数：%d\n平均分：%.1lf\n", count, ave);
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                请输入成绩（输入-1结束）：88<br>
+                请输入成绩（输入-1结束）：92<br>
+                请输入成绩（输入-1结束）：-1<br>
+                总人数：2<br>
+                平均分：90.0
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+初始化 sum=0, count=0
+    ↓
+打印提示 → 输入第一个score
+    ↓
+while判断：score != -1 ?
+    ├─ 否 → 跳出循环，输出结果
+    └─ 是 → 合法则计数累加 → 输入下一个score → 回到判断
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                1. <strong>累加器必须初始化0</strong>：sum、count 不初始化会是内存随机垃圾值<br>
+                2. <strong>先打印提示，再接收输入</strong>：禁止把scanf写在printf前面<br>
+                3. <strong>统计结果必须写在循环结束后</strong>：禁止在循环内输出最终结果
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点2：do-while 循环</h3>
+            <p><strong>核心语法：</strong>先执行一次循环体，再判断条件；无论条件是否成立，循环体至少执行1次。末尾 <code>while();</code> 必须加分号。</p>
+
+            <p><strong>完整代码示例（菜单程序）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int choice;
+    do
+    {
+        printf("===== 菜单 =====\n");
+        printf("1. 新增\n2. 删除\n0. 退出\n");
+        printf("请输入选项：");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1: printf("执行新增\n"); break;
+            case 2: printf("执行删除\n"); break;
+            case 0: printf("退出\n"); break;
+            default: printf("输入错误\n"); break;
+        }
+    } while (choice != 0);
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                ===== 菜单 =====<br>
+                1. 新增<br>
+                2. 删除<br>
+                0. 退出<br>
+                请输入选项：1<br>
+                执行新增<br>
+                ===== 菜单 =====<br>
+                ...
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+进入do-while
+    ↓
+先执行一次：显示菜单 + 读取选项 + 执行功能
+    ↓
+判断 choice != 0 ?
+    ├─ 是 → 回到循环开头，再显示一次菜单
+    └─ 否 → 跳出循环
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                末尾 <code>while(condition);</code> 的分号绝对不能丢，漏写直接编译报错。
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点3：for 循环与标准遍历</h3>
+            <p><strong>核心语法：</strong><code>for(初始化; 条件; 更新)</code>，专门用于已知循环次数的场景。<br>
+            执行顺序：初始化（仅1次）→ 判断条件 → 执行循环体 → 更新计数器 → 回到判断</p>
+
+            <p><strong>完整代码示例（遍历打印1~5）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int i;
+    for (i = 1; i <= 5; i++)
+    {
+        printf("%d ", i);
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                1 2 3 4 5 
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+① i=1（初始化，仅执行1次）
+    ↓
+② i<=5 ? → 是
+    ↓
+③ 执行printf
+    ↓
+④ i++（更新计数器）
+    ↓
+回到步骤②重复判断
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                1. <strong>分隔符是分号，不是逗号</strong>：<code>for(i=1, i<=5, i++)</code> 是经典语法错误<br>
+                2. <strong><code>for()</code> 后禁止多余分号</strong>：分号会让循环体变成空语句<br>
+                3. 遍历数组时下标从0开始，条件用 <code>&lt;长度</code>，禁止写成 <code>&lt;=长度</code>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点4：break 与 continue 的区别</h3>
+            <p><strong>核心语法：</strong></p>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li><code>break</code>：直接终止<strong>整个循环</strong>，循环彻底结束</li>
+                <li><code>continue</code>：仅结束<strong>当前这一轮</strong>循环，跳过本轮剩余代码，直接开启下一轮</li>
+            </ul>
+
+            <p><strong>完整代码示例（continue跳过奇数）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int i;
+    for (i = 1; i <= 5; i++)
+    {
+        if (i % 2 != 0)
+        {
+            continue; // 奇数跳过本轮，不执行打印
+        }
+        printf("%d ", i);
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                2 4 
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>关键字</th>
+                        <th>作用范围</th>
+                        <th>执行效果</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>break</td>
+                        <td>整个循环</td>
+                        <td>触发后循环直接终止，后续所有轮次都不执行</td>
+                    </tr>
+                    <tr>
+                        <td>continue</td>
+                        <td>当前一轮</td>
+                        <td>触发后仅跳过本轮剩下代码，下一轮正常继续</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                break 只能跳出一层循环/一层switch，多层嵌套时不能直接跳出外层循环。
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点5：双层 for 循环嵌套</h3>
+            <p><strong>核心语法：</strong>外层循环控制<strong>行数/轮次</strong>，内层循环控制<strong>每一行的内容</strong>；外层每执行1次，内层完整跑完一整轮。</p>
+
+            <p><strong>完整代码示例（九九乘法表）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int row, col;
+    for (row = 1; row <= 9; row++)
+    {
+        for (col = 1; col <= row; col++)
+        {
+            printf("%d*%d=%d\t", col, row, col * row);
+        }
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                1*1=1	<br>
+                1*2=2	2*2=4	<br>
+                1*3=3	2*3=6	3*3=9	<br>
+                ...
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+row=1 → 内层col从1到1 → 打印1个式子 → 换行
+row=2 → 内层col从1到2 → 打印2个式子 → 换行
+...
+row=9 → 内层col从1到9 → 打印9个式子 → 换行
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                内层循环的结束条件要和外层变量关联，避免写成固定值导致图形错误。
+            </div>
+        </div>
+
+        <!-- 第三章 -->
+        <h2>第三章 一维数组</h2>
+
+        <div class="section-card">
+            <h3>考点1：数组定义与内存布局</h3>
+            <p><strong>核心语法：</strong>数组是<strong>相同类型数据在内存中连续有序排列</strong>的集合，通过下标访问元素。</p>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li>定义格式：<code>数据类型 数组名[长度];</code></li>
+                <li>长度必须是整型常量，编译时确定，定义后长度不可修改</li>
+                <li>下标从0开始，长度为n的数组合法下标：<code>0 ~ n-1</code></li>
+            </ul>
+
+            <p><strong>内存布局表（以 int arr[5] 为例）：</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>下标</th>
+                        <th>0</th>
+                        <th>1</th>
+                        <th>2</th>
+                        <th>3</th>
+                        <th>4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>元素表示</td>
+                        <td>arr[0]</td>
+                        <td>arr[1]</td>
+                        <td>arr[2]</td>
+                        <td>arr[3]</td>
+                        <td>arr[4]</td>
+                    </tr>
+                    <tr>
+                        <td>内存地址（示例）</td>
+                        <td>0x100</td>
+                        <td>0x104</td>
+                        <td>0x108</td>
+                        <td>0x10C</td>
+                        <td>0x110</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 下标越界三大危害</div>
+                1. 读取到内存随机垃圾值，输出结果无意义<br>
+                2. 越界写入会篡改相邻内存的其他变量数据，逻辑错乱且极难排查<br>
+                3. 访问到系统保护内存会直接触发程序崩溃<br>
+                <strong>注意：</strong>C语言编译器不会检查下标越界，编译不报错不代表代码正确
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点2：数组的四种初始化方式</h3>
+            <p><strong>核心语法：</strong></p>
+            <ol style="margin-left: 25px; margin-bottom: 10px;">
+                <li><strong>完全初始化</strong>：所有元素一一赋值</li>
+                <li><strong>部分初始化</strong>：只给前几个赋值，剩余元素自动补0</li>
+                <li><strong>省略长度初始化</strong>：编译器根据值的个数自动确定数组长度</li>
+                <li><strong>不初始化</strong>：局部数组元素为随机垃圾值（强烈不推荐）</li>
+            </ol>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int a[5] = {1,2,3,4,5}; // 完全初始化
+    int b[5] = {1,2};       // 部分初始化，后三个补0
+    int c[] = {10,20,30};   // 自动确定长度为3
+    
+    printf("b[3] = %d\n", b[3]);
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                b[3] = 0
+            </div>
+
+            <p><strong>实用技巧：</strong>快速把整个数组清零：<code>int arr[10] = {0};</code>，所有元素都会被初始化为0。</p>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                初始化值的数量不能超过数组长度，否则直接编译报错。
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点3：数组遍历标准模板</h3>
+            <p><strong>核心语法：</strong>数组下标是连续整数，完美匹配for循环；循环变量i直接充当下标。<br>
+            <strong>标准写法：</strong><code>for(i = 0; i < 数组长度; i++)</code></p>
+
+            <p><strong>完整代码示例（遍历求和）：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int arr[5] = {10, 20, 30, 40, 50};
+    int sum = 0;
+    int i;
+    for (i = 0; i < 5; i++)
+    {
+        sum += arr[i];
+    }
+    printf("总和：%d\n", sum);
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                总和：150
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+i=0 → 访问arr[0] → sum累加10
+i=1 → 访问arr[1] → sum累加20
+...
+i=4 → 访问arr[4] → sum累加50
+i=5 → 条件i<5不成立 → 循环结束
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                1. 禁止下标从1开始：会漏掉第一个元素<br>
+                2. 禁止条件写成 <code>&lt;=长度</code>：会导致下标越界
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点4：数组最值查找</h3>
+            <p><strong>核心语法：</strong></p>
+            <ol style="margin-left: 25px; margin-bottom: 10px;">
+                <li>初始化最大值为数组第一个元素</li>
+                <li>从第二个元素开始遍历，逐个比较</li>
+                <li>当前元素更大则更新最大值</li>
+            </ol>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int scores[6] = {88, 76, 95, 62, 90, 85};
+    int max = scores[0];
+    int i;
+    for (i = 1; i < 6; i++)
+    {
+        if (scores[i] > max)
+        {
+            max = scores[i];
+        }
+    }
+    printf("最大值：%d\n", max);
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                最大值：95
+            </div>
+
+            <p><strong>运行逻辑图：</strong></p>
+            <div class="logic">
+初始 max = 88
+    ↓
+i=1 → 76>88？否 → max不变
+i=2 → 95>88？是 → max=95
+...
+遍历结束 → 输出max
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>考点5：线性查找算法</h3>
+            <p><strong>核心语法：</strong>从第一个元素开始挨个比对目标值，找到记录下标并提前退出；遍历完未找到则返回-1标记。</p>
+            <ul style="margin-left: 25px; margin-bottom: 10px;">
+                <li>用 <code>index = -1</code> 标记「未找到」状态</li>
+                <li>循环内只做比对记录，循环结束后统一输出结果</li>
+            </ul>
+
+            <p><strong>完整代码示例：</strong></p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int scores[6] = {88, 76, 95, 62, 90, 85};
+    int target = 90;
+    int index = -1;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+        if (scores[i] == target)
+        {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1)
+    {
+        printf("未找到\n");
+    }
+    else
+    {
+        printf("找到，下标为%d\n", index);
+    }
+    return 0;
+}</code></pre>
+
+            <div class="output">
+                <div class="output-title">输出示例</div>
+                找到，下标为4
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">⚠️ 高频易错点</div>
+                禁止在循环内输出「未找到」，必须等全部元素遍历完毕再下最终结论。
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

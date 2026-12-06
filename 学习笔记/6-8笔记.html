@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>C语言第6-8课 分节复习笔记</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 20px 60px;
+            line-height: 1.7;
+            color: #2c3e50;
+            background-color: #fafbfc;
+        }
+        h1 {
+            text-align: center;
+            color: #1f3a5f;
+            border-bottom: 3px solid #409eff;
+            padding-bottom: 12px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #2563eb;
+            margin-top: 50px;
+            padding: 8px 15px;
+            background: #eff6ff;
+            border-left: 6px solid #2563eb;
+            border-radius: 4px;
+        }
+        h3 {
+            color: #0ea5e9;
+            margin-top: 30px;
+            border-bottom: 2px dashed #bae6fd;
+            padding-bottom: 5px;
+        }
+        h4 {
+            color: #d97706;
+            margin: 18px 0 8px;
+            font-size: 16px;
+        }
+        ul, ol { padding-left: 28px; margin: 8px 0; }
+        li { margin: 6px 0; }
+        pre {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 18px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        .output {
+            background-color: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+        .highlight {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        .error-tip {
+            background-color: #fef2f2;
+            border-left: 5px solid #ef4444;
+            padding: 12px 18px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .key-point {
+            background-color: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 12px 18px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        code {
+            background-color: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>C语言第6~8课 分节复习笔记</h1>
+
+    <!-- 第6单元 数组 -->
+    <h2>第6单元 数组</h2>
+
+    <h3>6.1 一维数组基础</h3>
+    <h4>一、核心语法</h4>
+    <ul>
+        <li>定义格式：<code>类型 数组名[元素个数];</code>，例：<code>int scores[10];</code></li>
+        <li>下标规则：从 0 开始，最大下标 = 元素个数 - 1</li>
+        <li>初始化方式：
+            <ul>
+                <li>全部初始化：<code>int arr[5] = {1,2,3,4,5};</code></li>
+                <li>部分初始化：未赋值元素自动为 0，例：<code>int arr[5] = {1,2};</code></li>
+                <li>省略长度：<code>int arr[] = {1,2,3};</code>，长度由初始化值决定</li>
+            </ul>
+        </li>
+        <li>数组名本质：数组名是首元素的地址，是常量，不能被赋值</li>
+    </ul>
+
+    <h4>二、常考题型</h4>
+    <ul>
+        <li>数组求和、求平均值、打擂台找最值</li>
+        <li>元素查找、统计符合条件的元素个数</li>
+    </ul>
+
+    <h4>三、代码示例：求数组最高分</h4>
+<pre><code>#include&lt;stdio.h&gt;
+int main()
+{
+    int scores[5] = {78, 92, 85, 90, 66};
+    int i, max;
+    max = scores[0];
+    for(i = 1; i < 5; i++)
+    {
+        if(scores[i] > max)
+            max = scores[i];
+    }
+    printf("最高分：%d\n", max);
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+最高分：92</pre>
+
+    <h4>四、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li><span class="highlight">数组下标越界</span>：访问超出范围会导致内存错误、程序崩溃，是高频扣分点</li>
+            <li>数组名是常量，不能赋值，写 <code>arr = arr + 1;</code> 语法错误</li>
+            <li>部分初始化时，未手动赋值的元素默认是 0，不是随机值</li>
+        </ul>
+    </div>
+
+
+    <h3>6.2 二维数组</h3>
+    <h4>一、核心语法</h4>
+    <ul>
+        <li>定义格式：<code>类型 数组名[行数][列数];</code>，例：<code>int a[3][4];</code></li>
+        <li>存储方式：按行连续存储</li>
+        <li>初始化规则：行数可省略，列数不可省略</li>
+    </ul>
+
+    <h4>二、常考要点</h4>
+    <ul>
+        <li>按行遍历、按列遍历</li>
+        <li>求每行/每列的和、求整个矩阵的和</li>
+    </ul>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>行列下标搞反，导致访问错误数据</li>
+            <li>定义时省略列数，编译直接报错</li>
+        </ul>
+    </div>
+
+
+    <h3>6.3 字符数组与字符串</h3>
+    <h4>一、核心语法</h4>
+    <ul>
+        <li>C语言无字符串类型，用 char 数组存储字符串</li>
+        <li>字符串末尾必须有 <code class="highlight">'\0'</code> 作为结束标志</li>
+        <li><code>%s</code> 格式符输出字符串，遇到 '\0' 停止</li>
+        <li>常用字符串函数：<code>strlen</code> 求长度、<code>strcmp</code> 比较、<code>strcpy</code> 拷贝</li>
+    </ul>
+
+    <h4>二、代码示例：判断回文字符串</h4>
+<pre><code>#include&lt;stdio.h&gt;
+#include&lt;string.h&gt;
+int main()
+{
+    char str[20];
+    int i, len, flag = 1;
+    scanf("%s", str);
+    len = strlen(str);
+    for(i = 0; i < len/2; i++)
+    {
+        if(str[i] != str[len-1-i])
+        {
+            flag = 0;
+            break;
+        }
+    }
+    if(flag == 1)
+        printf("是回文\n");
+    else
+        printf("不是回文\n");
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+输入：level
+输出：是回文</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>字符数组忘记预留 '\0' 的位置，导致 %s 输出乱码</li>
+            <li>用 <code>==</code> 直接比较两个字符串，实际比较的是地址；比较内容必须用 <code>strcmp</code></li>
+            <li>scanf 用 %s 读字符串时，遇到空格就停止，无法读取带空格的句子</li>
+        </ul>
+    </div>
+
+
+    <!-- 第7单元 函数 -->
+    <h2>第7单元 函数</h2>
+
+    <h3>7.1 函数的定义与声明</h3>
+    <h4>一、核心语法</h4>
+    <ul>
+        <li>函数定义格式：
+<pre>返回值类型 函数名(形参列表)
+{
+    函数体;
+    return 返回值;
+}</pre>
+        </li>
+        <li>函数声明：函数定义在调用之后时，必须提前声明，格式为「函数头 + 分号」，无函数体</li>
+        <li>void 函数：无返回值，可写 <code>return;</code> 提前结束，不能返回具体数值</li>
+        <li>返回值规则：一个函数最多只能返回 1 个值</li>
+    </ul>
+
+    <h4>二、代码示例：三数最大值函数</h4>
+<pre><code>#include&lt;stdio.h&gt;
+
+int max3(int a, int b, int c);  // 函数声明
+
+int main()
+{
+    int x, y, z, result;
+    scanf("%d %d %d", &x, &y, &z);
+    result = max3(x, y, z);
+    printf("max = %d\n", result);
+    return 0;
+}
+
+// 打擂台法求最大值
+int max3(int a, int b, int c)
+{
+    int max = a;
+    if(b > max) max = b;
+    if(c > max) max = c;
+    return max;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+输入：3 9 1
+输出：max = 9</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li><span class="highlight">形参必须每个都写类型</span>：不能写 <code>f(int i, k, int j)</code>，正确写法 <code>f(int i, int k, int j)</code></li>
+            <li>形参之间用逗号分隔，不能用分号</li>
+            <li>函数定义在调用之后时，必须提前声明，不能省略</li>
+            <li>C 语言不支持函数嵌套定义，不能在函数内部再定义函数</li>
+            <li><code>return a, b;</code> 是逗号运算符，最终只返回 b 的值，C 函数一次只能返回 1 个值</li>
+            <li>void 函数不能写 <code>return 数值;</code>，也不能赋值给变量</li>
+        </ul>
+    </div>
+
+
+    <h3>7.2 传值调用</h3>
+    <h4>一、核心原理</h4>
+    <ul>
+        <li>普通变量作为实参时，传递的是值的副本</li>
+        <li>函数内修改形参，不会影响外部的实参</li>
+        <li>形参是函数内部的局部变量，函数结束后立即销毁</li>
+    </ul>
+
+    <h4>二、经典例题：传值版 swap（交换失败）</h4>
+<pre><code>#include&lt;stdio.h&gt;
+
+void swap(int a, int b)
+{
+    int t = a;
+    a = b;
+    b = t;
+}
+
+int main()
+{
+    int x = 3, y = 5;
+    swap(x, y);
+    printf("x=%d, y=%d\n", x, y);
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+x=3, y=5</pre>
+    <p><strong>失败原因</strong>：形参 a、b 是实参 x、y 的副本，交换的只是复印件，外部原件不受影响。</p>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>误以为传值调用能修改外部实参，普通变量传参无法改变外部变量</li>
+            <li>形参与实参的类型、数量、顺序不匹配</li>
+        </ul>
+    </div>
+
+
+    <h3>7.3 变量的存储类别</h3>
+    <h4>一、三类变量对比</h4>
+    <table>
+        <tr>
+            <th>类别</th>
+            <th>存储区</th>
+            <th>生命周期</th>
+            <th>作用域</th>
+            <th>默认初值</th>
+        </tr>
+        <tr>
+            <td>普通局部变量</td>
+            <td>栈区</td>
+            <td>函数调用期间</td>
+            <td>仅本函数内</td>
+            <td>随机值</td>
+        </tr>
+        <tr>
+            <td>static 静态局部变量</td>
+            <td>静态存储区</td>
+            <td>程序全程</td>
+            <td>仅本函数内</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>全局变量</td>
+            <td>静态存储区</td>
+            <td>程序全程</td>
+            <td>整个文件所有函数</td>
+            <td>0</td>
+        </tr>
+    </table>
+
+    <div class="key-point">
+        <strong>🚩 期末必背易错点</strong>
+        <ol>
+            <li>全局变量、static 静态局部变量：不赋初值时默认值为 0，不是随机值</li>
+            <li>两者都在静态存储区，生命周期贯穿整个程序运行全程</li>
+            <li>作用域不同：全局变量全文件可见，静态局部变量仅本函数可用</li>
+        </ol>
+    </div>
+
+    <h4>二、代码示例：全局变量值跟踪</h4>
+<pre><code>#include&lt;stdio.h&gt;
+
+int g = 10;  // 全局变量
+
+void addg(int n) { g = g + n; }
+void doubleg(void) { g = g * 2; }
+
+int main()
+{
+    addg(5);    // g = 15
+    doubleg();  // g = 30
+    addg(1);    // g = 31
+    printf("g=%d\n", g);
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+g=31</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>误以为静态局部变量每次调用函数都会重新初始化，实际只在第一次调用时初始化一次</li>
+            <li>混淆生命周期和作用域：生命周期长不代表作用域大</li>
+        </ul>
+    </div>
+
+
+    <!-- 第8单元 指针 -->
+    <h2>第8单元 指针基础</h2>
+
+    <h3>8.1 地址与指针变量</h3>
+    <h4>一、核心概念</h4>
+    <ul>
+        <li>地址：内存中每个字节的编号，变量的地址即变量的内存位置</li>
+        <li>指针变量：专门存储地址的变量
+            <ul>
+                <li>定义：<code>类型 *指针名;</code>，例：<code>int *p;</code></li>
+                <li><code class="highlight">&amp;</code> 取地址符：获取变量的内存地址，例：<code>p = &amp;a;</code></li>
+                <li><code class="highlight">*</code> 解引用符：根据地址访问对应内存的值，例：<code>*p = 100;</code></li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="key-point">
+        <strong>记忆口诀</strong><br>
+        &amp; 是「问地址：你家住哪？」，* 是「开门：按地址进屋拿东西」。两者作用相反。
+    </div>
+
+    <h4>二、代码示例：指针基本用法</h4>
+<pre><code>#include&lt;stdio.h&gt;
+int main()
+{
+    int a = 10;
+    int *p;
+    p = &amp;a;
+
+    printf("a 的值：%d\n", a);
+    printf("a 的地址：%p\n", &amp;a);
+    printf("p 存储的地址：%p\n", p);
+    printf("*p 的值：%d\n", *p);
+
+    *p = 99;  // 通过指针直接修改 a 的值
+    printf("修改后 a 的值：%d\n", a);
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+a 的值：10
+a 的地址：000000000061FE1C
+p 存储的地址：000000000061FE1C
+*p 的值：10
+修改后 a 的值：99</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>&amp; 和 * 搞混：&amp; 取地址，* 解引用，作用完全相反</li>
+            <li><span class="highlight">野指针</span>：指针未初始化就使用，会随机访问内存，导致程序崩溃</li>
+            <li>指针类型必须与指向变量的类型一致，int* 不能指向 double 变量</li>
+        </ul>
+    </div>
+
+
+    <h3>8.2 指针与一维数组</h3>
+    <h4>一、核心等价关系</h4>
+    <ul>
+        <li>数组名 = 首元素地址，即 <code>arr == &amp;arr[0]</code></li>
+        <li><code>arr[i]</code> 完全等价于 <code>*(arr + i)</code></li>
+        <li>指针 + N：自动跳过 N 个元素（步长由指针类型决定，不是 N 个字节）</li>
+    </ul>
+
+    <h4>二、代码示例：指针遍历数组</h4>
+<pre><code>#include&lt;stdio.h&gt;
+int main()
+{
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *p = arr;
+    int i;
+    for(i = 0; i < 5; i++)
+    {
+        printf("%d ", *(p + i));
+    }
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+10 20 30 40 50</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>误以为指针 +1 就是地址数值 +1，实际是加一个元素的大小（int 型 +4 字节）</li>
+            <li>数组名是常量指针，不能执行 <code>arr++</code> 操作</li>
+            <li>指针越界：指针加减后超出数组范围，引发内存访问错误</li>
+            <li><code>*p++</code> 的优先级：先取 <code>*p</code> 的值，再让 p 自增，不是先 p 自增再取值</li>
+        </ul>
+    </div>
+
+
+    <h3>8.3 指针做函数参数</h3>
+    <h4>一、核心作用</h4>
+    <ul>
+        <li>将变量地址传入函数，可在函数内直接修改外部变量</li>
+        <li>解决传值调用无法修改实参的问题</li>
+        <li>数组做函数参数，本质上也是传地址（传首元素地址）</li>
+    </ul>
+
+    <h4>二、经典例题：指针版 swap（真正交换）</h4>
+<pre><code>#include&lt;stdio.h&gt;
+
+void swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x = 3, y = 5;
+    printf("交换前：x=%d, y=%d\n", x, y);
+    swap(&amp;x, &amp;y);
+    printf("交换后：x=%d, y=%d\n", x, y);
+    return 0;
+}
+</code></pre>
+    <pre class="output"><strong>运行输出：</strong>
+交换前：x=3, y=5
+交换后：x=5, y=3</pre>
+
+    <h4>三、易错点</h4>
+    <div class="error-tip">
+        <ul>
+            <li>调用函数时忘记传地址，直接传变量名，又变回传值调用</li>
+            <li>函数内忘记写 *，直接修改指针本身，而不是修改指向的变量</li>
+            <li><span class="highlight">scanf 读 double 必须用 %lf</span>，不能用 %f；printf 输出 double 用 %f、%lf 都可以</li>
+        </ul>
+    </div>
+
+</body>
+</html>
